@@ -1,0 +1,213 @@
+/* General Styles */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: url('../../resources/background/home-background.png') no-repeat center center/cover;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+}
+
+/* Hamburger Menu Styles */
+.hamburger-menu {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+#menu-toggle {
+    opacity: 0;
+}
+
+#menu-toggle:checked ~ .menu-btn > span {
+    transform: rotate(45deg);
+}
+#menu-toggle:checked ~ .menu-btn > span::before {
+    top: 0;
+    transform: rotate(0);
+}
+#menu-toggle:checked ~ .menu-btn > span::after {
+    top: 0;
+    transform: rotate(90deg);
+}
+#menu-toggle:checked ~ .menu-box {
+    visibility: visible;
+    right: 0;
+}
+
+.menu-btn {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.menu-btn > span,
+.menu-btn > span::before,
+.menu-btn > span::after {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: rgb(0, 0, 0);
+    transition-duration: .25s;
+}
+.menu-btn > span::before {
+    content: '';
+    top: -8px;
+}
+.menu-btn > span::after {
+    content: '';
+    top: 8px;
+}
+
+.menu-box {
+    display: block;
+    position: fixed;
+    visibility: hidden;
+    top: 0;
+    right: -100%;
+    width: 200px;
+    height: 100%;
+    margin: 0;
+    padding: 80px 0;
+    list-style: none;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    box-shadow: 1px 0px 6px rgba(0, 0, 0, 0.2);
+    transition-duration: .25s;
+    z-index: 999;
+}
+
+.menu-item {
+    display: block;
+    padding: 12px 24px;
+    color: rgb(8, 7, 7);
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition-duration: .25s;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Quote Styling */
+.quote {
+    margin-top: 80px; /* Space below buttons */
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    color: rgb(8, 7, 7);
+    font-family: 'Dancing Script', cursive;
+}
+
+/* Container to Arrange Circles */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+/* Glassmorphism Circle */
+.glass-circle {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 50%;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: rgb(14, 10, 10);
+    padding: 10px;
+}
+
+.glass-circle h2 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.glass-circle p {
+    font-size: 12px;
+}
+
+/* Hides checkbox */
+#menu-toggle {
+    display: none;
+  }
+  
+  /* Menu Button with icon styling */
+  .menu-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    z-index: 1001;
+  }
+  
+  .menu-btn .open-icon,
+  .menu-btn .close-icon {
+    font-size: 26px;
+    color: rgb(17, 14, 14);
+    transition: opacity 0.3s ease;
+  }
+  
+  /* Show hamburger by default, hide close */
+  .menu-btn .close-icon {
+    display: none;
+  }
+  
+  /* When menu is open */
+  #menu-toggle:checked + .menu-btn .open-icon {
+    display: none;
+  }
+  #menu-toggle:checked + .menu-btn .close-icon {
+    display: inline;
+  }
+  
+  /* Menu box hidden initially */
+  .menu-box {
+    display: block;
+    position: fixed;
+    visibility: hidden;
+    top: 0;
+    right: -100%;
+    width: 200px;
+    height: 100%;
+    margin: 0;
+    padding: 80px 0;
+    list-style: none;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    box-shadow: 1px 0px 6px rgba(0, 0, 0, 0.2);
+    transition: right 0.25s ease, visibility 0.25s ease;
+    z-index: 999;
+  }
+  
+  /* Show menu when checkbox is checked */
+  #menu-toggle:checked ~ .menu-box {
+    visibility: visible;
+    right: 0;
+  }
+  

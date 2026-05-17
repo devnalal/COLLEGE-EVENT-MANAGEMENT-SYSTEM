@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Resource Management</title>
+<link rel="stylesheet" href="/styles/book-resources.css">
+</head>
+<body>
+
+<h1>College Event Resources</h1>
+<div class="grid" id="resourceGrid"></div>
+
+<!-- Popup -->
+<div class="popup" id="popupForm">
+    <div class="popup-content">
+        <h2>Book Resource</h2>
+        <form id="bookingForm">
+            <label>Name:</label>
+            <input type="text" id="name" required>
+            
+            <label>Concerned Faculty:</label>
+            <input type="text" id="faculty" required>
+            
+            <label>Event Name:</label>
+            <input type="text" id="event" required>
+            
+            <label>Date From:</label>
+            <input type="datetime-local" id="dateFrom" required>
+            
+            <label>Date To:</label>
+            <input type="datetime-local" id="dateTo" required>
+
+            <label>Contact Number:</label>
+            <input type="tel" id="contact" required pattern="[0-9]{10}" title="Enter 10 digit number">
+
+            <label>Remarks (optional):</label>
+            <textarea id="remarks"></textarea>
+
+            <div style="display: flex; justify-content: space-between;">
+                <button type="submit" class="submit-btn">Confirm</button>
+                <button type="button" class="cancel-btn" onclick="closePopup()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/scripts/book-resources.js"></script>
+
+</body>
+</html>
